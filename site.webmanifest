@@ -1,0 +1,23 @@
+{
+  "name": "Shashwat Kashyap — Hall of Fame",
+  "short_name": "SK · Hall",
+  "description": "Shashwat Kashyap: enterprise AI & agentic systems, Salesforce (Certified Agentforce Specialist) and full-stack engineering. AI Engineering Consultant at MinQro Technologies; Intern → Full-Time (PPO) → Consultant at AA2IT India Pvt. Ltd.. 20+ deployments across 8+ sectors. Best Paper, ICIEM 2026. Delhi NCR, India.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#020309",
+  "theme_color": "#020309",
+  "icons": [
+    {
+      "src": "assets/og/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/og/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

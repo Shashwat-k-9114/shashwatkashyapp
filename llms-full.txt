@@ -1,0 +1,130 @@
+# Shashwat Kashyap
+
+> Shashwat Kashyap is a software engineer in Delhi NCR, India building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — Enterprise Software Engineer, AI & Agentic Systems, Salesforce, Full-Stack Engineering. Salesforce Certified Agentforce Specialist; Best Paper, ICIEM 2026; 20+ deployments across 8+ sectors.
+
+Software engineer building enterprise AI integrations, Salesforce implementations and full-stack products. At MinQro Technologies I build MCP-based tool interfaces and document-processing pipelines that give LLM agents controlled access to enterprise data; at AA2IT I owned the Maxio integration design for a Revenue Cloud Advanced implementation and built an FMCG distribution and field-sales platform. Independently, I have delivered 20+ client, institutional and event deployments across 8+ sectors, and my hybrid ML carbon-estimation paper won the Best Paper Prize at ICIEM 2026.
+
+- Email: kashyapshashwat77@gmail.com
+- Phone: tel:+919818383499
+- Web: https://shashwatkashyap.com/
+- LinkedIn: https://www.linkedin.com/in/shashwat-kashyap-b417aa155/
+- GitHub: https://github.com/Shashwat-k-9114
+
+## Pages
+- [The Hall of Fame](https://shashwatkashyap.com/): an explorable 3D hall of the work in eight spaces
+- [Profile](https://shashwatkashyap.com/profile.html): the complete profile on one page
+- [Master Profile PDF](https://shashwatkashyap.com/assets/docs/Shashwat_Kashyap_Master_Profile_2026.pdf): the full résumé
+
+## Now
+- MinQro Technologies — AI Engineering Consultant (Aug 2026 – Present, Gurugram)
+  - Build MCP-based tool interfaces with structured query contracts that give LLM agents authenticated, scoped access to an enterprise fund-operations platform, so the model works through validated tools rather than unrestricted API or database access.
+  - Implement authentication, authorisation, CORS allowlisting and rate limiting on the integration layer between AI systems and enterprise APIs, databases and application backends.
+  - Built a durable document-admission and processing pipeline (FastAPI, PostgreSQL 16, Next.js, Docker): page-level extraction with provenance and region tracking, asynchronous workers claiming jobs via PostgreSQL SKIP LOCKED with leases and heartbeats, upload-size controls, monitoring and a page-inspection interface; covered by 46 backend tests plus end-to-end tests.
+  - Investigated sandbox execution failures in agent-to-enterprise interactions and analysed latency across the request path, informing a design that preloads required context at login instead of on the first AI request; a validation pass using representative user queries is in progress.
+  - Work with senior technical stakeholders on architecture evaluation, debugging, deployment validation and technical design documentation across Python/FastAPI, Node.js, TypeScript, Next.js, React and PostgreSQL services.
+- AA2IT India Pvt. Ltd. — Intern → Full-Time (PPO) → Consultant (Dec 2025 – Present)
+  - Salesforce Consultant (Part-Time) (Aug 2026 – Present): Oversee a two-person team, providing implementation planning, solution approach and delivery support on ongoing Salesforce client engagements.
+  - Salesforce Developer (Full-Time, PPO Conversion) (Jun 2026 – Jul 2026): Owned the Maxio integration workstream on a Salesforce Revenue Cloud Advanced (RCA) implementation for a US enterprise SaaS client, defining how contract, subscription-tier, usage, renewal and price-delta data syncs between RCA and Maxio (Advanced Billing/Chargify and SaaSOptics). Authored the integration approach, effort and dependency document: mapped RCA’s contract/asset model to Maxio billing structures, compared managed-package and custom API middleware approaches, and listed open discovery questions ahead of SIT and UAT.
+  - Salesforce Developer Intern (Dec 2025 – May 2026): Designed and delivered an FMCG Distribution Management System (DMS) and Sales Force Automation (SFA) platform modelling the manufacturer → distributor → retailer workflow: 20+ custom objects, Flow automation, role-based Lightning Apps, reports and dashboards. Built an inventory lifecycle engine (Available / Reserved / Allocated / Damaged) with Flow-driven transitions on approval, dispatch, delivery and return, and an audit trail for every stock movement; added SFA modules for attendance, journey plans, visit tasks and distributor/retailer visits. Configured role-based security across five roles and three permission sets with field-level access control. Separately configured a Salesforce Consumer Goods Cloud Developer Edition org for distributor-led sales (sales organisation, distributor accounts, warehouse, SKU master data, KPI-based visit templates, recurring visits, order approval) and traced a mobile “No data available” issue through licence, permission-set and Mobility Sales Organisation configuration.
+
+## Systems
+- [SkyVault](https://skyvaulty.onrender.com/): File sharing platform (2024; React / Node.js / Express / MongoDB) — Built an encrypted file-sharing platform with role-based permissions, analytics dashboards, audit logs and user-activity monitoring.
+- AI Interviewer: Real-time AI interview platform (2026; Next.js / FastAPI / MongoDB / Llama 3 / WebSockets / Browser STT/TTS) — Built an end-to-end interview platform: recruiters configure sessions, candidates join through a tokenised link, and an AI avatar runs the interview in real time over WebSockets, with Llama 3 generating role-specific questions from speech-to-text responses. Built the candidate-assessment engine that turns each session into a structured report with composite scoring, behavioural fingerprinting, AI-likelihood detection and response-timing anomaly scoring.
+- [File Vault](https://github.com/Shashwat-k-9114/file-vault): Multi-tenant storage platform (2026; FastAPI / PostgreSQL 16 / MinIO / SQLAlchemy / Alembic / Docker / Jinja2) — Architected database-per-tenant isolation: a control-plane registry provisions a dedicated PostgreSQL database and MinIO bucket for each organisation, and tenant-scoped routes resolve the right engine per request; verified that tenants see only their own files. Stored bytes in MinIO and metadata in PostgreSQL with write ordering that prevents dangling references; implemented streamed upload/download, metadata search (filename, MIME prefix, tags, size and date ranges), per-category storage stats and soft delete. Wrote a tenant-aware reconciliation sweeper that removes orphaned objects and hard-deletes soft-deleted rows after a grace period, with dry-run by default.
+- CapitalFlow: Private equity deal & portfolio management (2026; Frappe Framework / Python / MariaDB) — Modelled the private-equity lifecycle on a metadata-driven ERP framework, with linked Companies, Deals, Due Diligence, Investments and Portfolio modules so a target company can be traced from sourcing to holding. Built role-based workspaces, workflow automation and a document lifecycle; built independently as the audition project for the MinQro (PE Front Office) engagement.
+- Nagrik NCR: Civic issue routing (2026; Next.js / PostgreSQL / PostGIS / Drizzle ORM) — Designed a ~35-table PostgreSQL/PostGIS schema and rules engine that routes citizen-reported issues to the responsible authority across Delhi, Gurugram, Noida, Faridabad, Ghaziabad and Greater Noida: 26 authorities, 42 channels, 119 category mappings and 220 routing rules. Built duplicate-issue detection, public map-based issue pages, and city and authority administrative views on top of the routing engine.
+
+## Client work (Independent Software Consultant, 2025 – Present)
+- [EaseMyVacations](https://easemyvacationsglobal.com/): Travel · Retainer — Built the B2C travel site with quote generator, itinerary builder, package management and a client-managed CMS. Built the B2B wholesale partner portal (TravNexa Global; Node.js/Express, PostgreSQL/Prisma, React/Vite, JWT) where partner agencies add their own markup to wholesale prices and issue white-label PDF quotes: three roles, snapshot pricing on quotes and visa requests, soft-delete throughout, and a brand-scrub check on generated PDFs. Internal travel CRM is in development.
+- [Kashti Educare](https://www.kashtieducare.com/): Education · CTO / Technology Lead — Built the Next.js site for an experiential-learning organisation: programme catalogue, engagement formats, institution and partner pages, and an intent-based enquiry form routing schools, advisors and industry partners.
+- [Kashti Adventures](https://kashti.pages.dev/): Travel · CTO / Technology Lead — Built the brand site for a travel company offering leisure, corporate and educational journeys.
+- [Dr. Naman Aggarwal — Urology Practice](https://drnamanaggarwal.com/): Healthcare — Built a multi-page practice site with an interactive anatomical “Living Atlas”, condition deep-dive pages, blog, multi-location appointment booking with maps, WhatsApp integration, a CMS for videos, testimonials and articles, and a DPDP-aligned privacy and consent flow.
+- [CareerSpoc](https://www.careerspoc.com/): Education · Non-profit initiative — Built and maintain a career-guidance platform for underprivileged youth with an automated enquiry and notification workflow.
+- [CampusGarh](https://campusgarh.com/): EdTech · React, Node.js, MongoDB — Built a college-discovery platform with listings, advanced filters, side-by-side comparison of up to three colleges, placement analytics, student reviews and an exam/admission hub.
+- [Varsha Mangal Mahotsav — Ankitgram Sewadham Ashram](https://vmm-six.vercel.app/): Non-profit campaign — Built the registration platform for a 45-lakh-tree planting campaign: Three.js/GSAP front end, Google Apps Script backend writing to Sheets with a write lock, duplicate-email guard, certificate IDs, a live-stats endpoint for the hero counter, and an animated confirmation email.
+- [Palmist Bajrang](https://palmistbajrang.com/): Personal brand — Built a nine-page site for a Vedic astrologer and Jyotish academic with a custom design system, Three.js/GSAP animation, SEO and consultation booking via site and WhatsApp.
+- [Expert Driving School](https://www.expertdrivingschool.in/): Local business — Built a lead-generation site with a custom Three.js night-road hero scene, performance-tuned animation and a Formspree enrolment form.
+- [Radiant Education Trust](https://radianteducation.org/): Education · Non-profit — Built the trust’s website with an admin CMS so staff manage content without developer involvement.
+- [Burgeon Engineering](https://burgeon-new.vercel.app/): Industrial manufacturing — Built the corporate site for an industrial paint-booth and surface-treatment systems manufacturer: service lines, project gallery and enquiry flows.
+- [Bharat Consultancy](https://bharat-consultancy-six.vercel.app/): Professional services — Built the site for a school-affiliation and compliance consultancy: service catalogue, seven-stage process, FAQ, map and consultation form.
+- [Project Sathi — Sai Helping Hands Foundation](https://project-sathi.vercel.app/): NGO — Built a mobile-first site for a youth-led mental-wellness and menstrual-health non-profit.
+- [Ankit Raj Ojha](https://www.ankitrajojha.com/): Author / Academic — Built a professional site for a poet, editor and academic, with data-driven publication lists across ten categories (fiction, essays, translations, reviews, interviews and more).
+- Bespoke Professional Portfolios (5 clients): Personal brands — Designed and built portfolio sites for a Head of Strategic Alliances, a research analyst (Australia), a ServiceNow developer, an academic professor and a graphic designer/illustrator.
+- [Highland Realty Group](https://highland-rho.vercel.app/): Real estate · Dubai — Investment landing page for a Dubai commercial real-estate marketer, written for C-suite and founder investors: the EV-infrastructure opportunity, measured pacing, HD video and a consultation lead form. Scope includes a lead management dashboard, automated HTML reply emails and email OTP verification.
+- [Libra Groups](https://libragroup.vercel.app/): Manpower · staffing · facility management — Full website for an Indian manpower, staffing, security, housekeeping and facility management firm, with 3D animation.
+- [The Regal Inn, Manali](https://regal-inn.vercel.app/): Hospitality · Suvin Hospitality — Premium hotel site with an interactive 3D booking experience that ends in a WhatsApp lead, with leads and WhatsApp conversations managed in an admin panel.
+- [TriStar 1947](https://tristar1947.com/): Food & hospitality · Jharsuguda — One site for three heritage Odia venues — The Kalinga Kitchen, Utkal Biryani House (rooftop terrace) and Chilika Banquet — with launch dates up front and pre-launch table bookings.
+- [Women Voyagers](https://womenvoyagers.vercel.app/): Travel · all-women journeys — Redesign of an all-women travel company’s site, keeping every piece of existing content; next stage is a production Next.js build with a CMS, form and lead automation, and email automation.
+- [ICIEM Conference Portal](https://iciem.vercel.app/): 2025 & 2026 editions — Built the portal for BIT Mesra Noida’s International Conference on Innovation in Engineering & Management, with Apps Script automation for paper submission, review workflow and participant acknowledgement for 100+ participants.
+- [TEDx BIT Noida](https://ted-x-bitnoida.vercel.app/): 2025, inaugural edition — Built the event site with registration automation and payment validation through Google Sheets and Drive integration.
+- [MCA Placement Site, BIT Mesra Noida](https://bit-mca-placement.vercel.app/): 2026 — Built the recruiter-facing placement site for the MCA 2024–26 batch, presenting programme, student and placement information.
+- [Ctrl+Alt+Elite](https://ctrl-alt-elite-blond.vercel.app/): IT Club — Built the event site for the IT Club’s intra-college technology quiz.
+
+## Research
+- A Hybrid Policy-Calibrated Framework for Adaptive Carbon Estimation and ESG Benchmarking — ICIEM 2026 · Conference paper, 4th International Conference on Innovation in Engineering & Management (ICIEM 2026). Best Paper Prize (₹5,000); Paper Presentation Award. R² · hybrid estimator 0.9757; MAPE 5.51%; ESG classifier accuracy 90.25%; Industry categories 8. Live: https://carbon-esg-e9lg.onrender.com/
+
+## Credentials & education
+- Salesforce Certified Agentforce Specialist (Salesforce, December 2025, ID 7203889)
+- Trailhead Expeditioner Rank · Agentblazer Innovator 2025: 81 Badges, 40,725 Points, 13 Trails, 3 Superbadges
+- Master of Computer Applications (MCA), Birla Institute of Technology, Mesra (Noida Campus) (2024 – 2026) — CGPA 8.13 · Final-semester SGPA 9.0
+- Bachelor of Computer Applications (BCA), Birla Institute of Technology, Mesra (Noida Campus) (2021 – 2024) — CGPA 7.76
+
+## Capabilities
+- Languages: Python, TypeScript, JavaScript, SQL, Java, HTML/CSS
+- AI & Agentic Systems: LLM application design, AI agents, MCP tool interfaces, Tool calling with structured contracts, Document ingestion & retrieval pipelines, OpenAI API, Llama 3, Prompt design
+- Backend & Full Stack: FastAPI, Flask, Node.js, Express, Next.js, React, Vite, REST APIs, WebSockets, SQLAlchemy, Alembic, Prisma, Drizzle ORM
+- Enterprise Platforms: Salesforce — custom objects & data modelling, Flow, Lightning Apps, Reports & dashboards, Roles, permission sets, FLS, Consumer Goods Cloud, Revenue Cloud Advanced, Agentforce, Apex (working knowledge), Frappe Framework, ERPNext
+- Data & Storage: PostgreSQL (incl. SKIP LOCKED job queues), PostGIS, MongoDB, MariaDB, MySQL, SQLite, MinIO / S3-compatible object storage, Google Sheets + Apps Script
+- Machine Learning: scikit-learn, Gradient Boosting, Random Forest, Classification, NLP, Computer vision, Anomaly detection, Time-series forecasting, Model evaluation (R², MAPE, accuracy)
+- Systems & Security: Authentication, Authorisation, RBAC, Multi-tenancy, API security, CORS allowlisting, Rate limiting, Async workers (leases, heartbeats), Provenance tracking, Automated & E2E testing
+- Infrastructure: Docker, Docker Compose, Vercel, Render, Cloudflare Pages, Streamlit Community Cloud, Git, GitHub
+
+## Archive
+- MedAI (2025; Python / Flask / scikit-learn): Multi-disease screening prototype estimating diabetes, Parkinson’s disease and heart-disease risk from structured clinical inputs, using separately trained models and returning probability-scored risk with contributing factors. Not a diagnostic tool.
+- AI-Enabled CRM (2025; Python / OpenAI API): CRM prototype with LLM-assisted lead scoring, follow-up suggestions, sentiment analysis of client communications and churn-risk flags.
+- Enterprise AI Chatbot (2025; Python / NLP): Product-search assistant for a large catalogue with misspelling-tolerant fuzzy matching, product filters and contextual recommendations (client work under NDA).
+- F1 Oracle (2025; Python / Streamlit / Random Forest): Qualifying and race-outcome prediction from historical Formula 1 data, with interactive visualisations and race simulation.
+- EV Battery Digital Twin (2025; Python / Streamlit): Anomaly detection on EV battery voltage and temperature streams with dashboards that surface deviations for early fault identification.
+- PlantGuard AI (2025; Python / Flask / Computer Vision): Identifies plant leaf diseases from uploaded images and recommends treatments.
+- ClarifAI Prompt Engine (2025; Python / Streamlit / OpenAI API): Converts natural-language requests into structured JSON prompts for LLMs.
+- CineMatch AI (2025; Python / Flask / TMDB API): Hybrid movie recommender combining TMDB data with curated datasets, plus trending lists and a personal watchlist.
+- Fake News Detector (2025; Python / Flask / NLP): Text-classification web app returning a credibility verdict with a confidence score.
+- ICU Mortality Predictor (2025; Python / Flask / ML): Estimates patient survival likelihood from ICU stay duration and multi-parameter clinical inputs (research prototype).
+- LifeCompass ML (2025; Python / FastAPI / ML): Multi-output model producing interpretable, locally processed life-recommendation scores.
+- Timetable Generator — BIT Noida (2025; MERN): Constraint-based generator producing clash-free timetables, with an admin panel, REST APIs and exportable schedules; built for and used at BIT Noida.
+- GradLink (2023; MERN / Render): Alumni networking portal for BIT alumni and students with authentication, real-time chat and batch/department search.
+- Alfred (2023; Python / NLP / Speech Recognition): Voice-controlled desktop assistant that launches applications, runs web searches and executes custom command sequences.
+
+## Honours & leadership
+- Best Paper Prize (₹5,000) and Paper Presentation Award: ICIEM 2026, for the carbon-estimation and ESG benchmarking paper.
+- Best Student Volunteer Award: ICIEM 2026 (event recognition, separate from the paper awards).
+- Scholarships: GP Birla Foundation, Dr. Usha Aggarwal Trust and HBMK Foundation scholarships for academic performance; three-time Merit Scholarship recipient at BIT Mesra.
+- Head of Web Development, ICIEM 2025 & 2026: Led the conference portal and submission workflows across two consecutive editions.
+- Head of Web Development, TEDx BIT Noida (2025): Built the inaugural event’s website and registration automation.
+- Coordinator, IT Club: Ran technical workshops and coding sessions.
+- Coordinator, Literature Society: Led writing, editing and publication drives and mentored junior writers.
+- Core Team Member, Entrepreneurship Club: Internship campaigns, startup events · Member, News & Publication Society.
+
+## Writing
+- 2026 / ICIEM — Research · 1 paper: ICIEM 2026 conference paper on hybrid carbon estimation and ESG benchmarking (details under Research).
+- 2025 / Anthology — Anthologies · 3 volumes: Be Limitless (World Book Fair 2025, New Delhi); Chromatic Currents V3; Golden Realms V4.
+- Periodicals — Poetry & essays · 4 venues: WhyNot (Australia); Bits & Bytes Magazine and BIT Newsletter (BIT Noida), including an essay on quantum computing, AI and the understanding of time; Pratigyan Magazine (Hindi poem, accepted for the March 2026 issue).
+
+## FAQ
+### Who is Shashwat Kashyap?
+Shashwat Kashyap is a software engineer in Delhi NCR, India building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — Enterprise Software Engineer, AI & Agentic Systems, Salesforce, Full-Stack Engineering. Software engineer building enterprise AI integrations, Salesforce implementations and full-stack products. At MinQro Technologies I build MCP-based tool interfaces and document-processing pipelines that give LLM agents controlled access to enterprise data; at AA2IT I owned the Maxio integration design for a Revenue Cloud Advanced implementation and built an FMCG distribution and field-sales platform. Independently, I have delivered 20+ client, institutional and event deployments across 8+ sectors, and my hybrid ML carbon-estimation paper won the Best Paper Prize at ICIEM 2026.
+
+### What does Shashwat work on now?
+AI Engineering Consultant at MinQro Technologies (Aug 2026 – Present, Gurugram): Build MCP-based tool interfaces with structured query contracts that give LLM agents authenticated, scoped access to an enterprise fund-operations platform, so the model works through validated tools rather than unrestricted API or database access. He is also Intern → Full-Time (PPO) → Consultant at AA2IT India Pvt. Ltd. (Dec 2025 – Present).
+
+### Which Salesforce credentials does Shashwat hold?
+Salesforce Certified Agentforce Specialist, issued by Salesforce in December 2025 (credential ID 7203889); Trailhead Expeditioner Rank · Agentblazer Innovator 2025 with 81 badges, 40,725 points, 13 trails, 3 superbadges.
+
+### What client work has Shashwat delivered?
+Through his independent practice (Convo & Connect) he has delivered 20+ deployments across 8+ sectors, including EaseMyVacations, Kashti Educare, Kashti Adventures, Dr. Naman Aggarwal — Urology Practice, CareerSpoc, CampusGarh, Varsha Mangal Mahotsav — Ankitgram Sewadham Ashram, Palmist Bajrang, Expert Driving School, Radiant Education Trust and more.
+
+### What research has Shashwat published?
+"A Hybrid Policy-Calibrated Framework for Adaptive Carbon Estimation and ESG Benchmarking" — ICIEM 2026 · Conference paper, 4th International Conference on Innovation in Engineering & Management (ICIEM 2026). Awards: Best Paper Prize (₹5,000); Paper Presentation Award. Results: 0.9757 R² · hybrid estimator; 5.51% MAPE; 90.25% ESG classifier accuracy; 8 Industry categories.
+
+### Where is Shashwat based and how can I contact him?
+Delhi NCR, India. Email kashyapshashwat77@gmail.com; Phone: +91 98183 83499; Web: shashwatkashyap.com; LinkedIn: in/shashwat-kashyap-b417aa155; GitHub: Shashwat-k-9114.

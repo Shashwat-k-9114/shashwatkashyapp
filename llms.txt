@@ -1,0 +1,65 @@
+# Shashwat Kashyap
+
+> Shashwat Kashyap is a software engineer in Delhi NCR, India building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — Enterprise Software Engineer, AI & Agentic Systems, Salesforce, Full-Stack Engineering. Salesforce Certified Agentforce Specialist; Best Paper, ICIEM 2026; 20+ deployments across 8+ sectors.
+
+Software engineer building enterprise AI integrations, Salesforce implementations and full-stack products. At MinQro Technologies I build MCP-based tool interfaces and document-processing pipelines that give LLM agents controlled access to enterprise data; at AA2IT I owned the Maxio integration design for a Revenue Cloud Advanced implementation and built an FMCG distribution and field-sales platform. Independently, I have delivered 20+ client, institutional and event deployments across 8+ sectors, and my hybrid ML carbon-estimation paper won the Best Paper Prize at ICIEM 2026.
+
+- Email: kashyapshashwat77@gmail.com
+- Phone: tel:+919818383499
+- Web: https://shashwatkashyap.com/
+- LinkedIn: https://www.linkedin.com/in/shashwat-kashyap-b417aa155/
+- GitHub: https://github.com/Shashwat-k-9114
+
+## Pages
+- [The Hall of Fame](https://shashwatkashyap.com/): an explorable 3D hall of the work in eight spaces
+- [Profile](https://shashwatkashyap.com/profile.html): the complete profile on one page
+- [Master Profile PDF](https://shashwatkashyap.com/assets/docs/Shashwat_Kashyap_Master_Profile_2026.pdf): the full résumé
+
+## Now
+- MinQro Technologies — AI Engineering Consultant (Aug 2026 – Present, Gurugram)
+- AA2IT India Pvt. Ltd. — Intern → Full-Time (PPO) → Consultant (Dec 2025 – Present)
+
+## Systems
+- [SkyVault](https://skyvaulty.onrender.com/): File sharing platform (2024; React / Node.js / Express / MongoDB)
+- AI Interviewer: Real-time AI interview platform (2026; Next.js / FastAPI / MongoDB / Llama 3 / WebSockets / Browser STT/TTS)
+- [File Vault](https://github.com/Shashwat-k-9114/file-vault): Multi-tenant storage platform (2026; FastAPI / PostgreSQL 16 / MinIO / SQLAlchemy / Alembic / Docker / Jinja2)
+- CapitalFlow: Private equity deal & portfolio management (2026; Frappe Framework / Python / MariaDB)
+- Nagrik NCR: Civic issue routing (2026; Next.js / PostgreSQL / PostGIS / Drizzle ORM)
+
+## Client work (Independent Software Consultant, 2025 – Present)
+- [EaseMyVacations](https://easemyvacationsglobal.com/): Travel · Retainer
+- [Kashti Educare](https://www.kashtieducare.com/): Education · CTO / Technology Lead
+- [Kashti Adventures](https://kashti.pages.dev/): Travel · CTO / Technology Lead
+- [Dr. Naman Aggarwal — Urology Practice](https://drnamanaggarwal.com/): Healthcare
+- [CareerSpoc](https://www.careerspoc.com/): Education · Non-profit initiative
+- [CampusGarh](https://campusgarh.com/): EdTech · React, Node.js, MongoDB
+- [Varsha Mangal Mahotsav — Ankitgram Sewadham Ashram](https://vmm-six.vercel.app/): Non-profit campaign
+- [Palmist Bajrang](https://palmistbajrang.com/): Personal brand
+- [Expert Driving School](https://www.expertdrivingschool.in/): Local business
+- [Radiant Education Trust](https://radianteducation.org/): Education · Non-profit
+- [Burgeon Engineering](https://burgeon-new.vercel.app/): Industrial manufacturing
+- [Bharat Consultancy](https://bharat-consultancy-six.vercel.app/): Professional services
+- [Project Sathi — Sai Helping Hands Foundation](https://project-sathi.vercel.app/): NGO
+- [Ankit Raj Ojha](https://www.ankitrajojha.com/): Author / Academic
+- Bespoke Professional Portfolios (5 clients): Personal brands
+- [Highland Realty Group](https://highland-rho.vercel.app/): Real estate · Dubai
+- [Libra Groups](https://libragroup.vercel.app/): Manpower · staffing · facility management
+- [The Regal Inn, Manali](https://regal-inn.vercel.app/): Hospitality · Suvin Hospitality
+- [TriStar 1947](https://tristar1947.com/): Food & hospitality · Jharsuguda
+- [Women Voyagers](https://womenvoyagers.vercel.app/): Travel · all-women journeys
+- [ICIEM Conference Portal](https://iciem.vercel.app/): 2025 & 2026 editions
+- [TEDx BIT Noida](https://ted-x-bitnoida.vercel.app/): 2025, inaugural edition
+- [MCA Placement Site, BIT Mesra Noida](https://bit-mca-placement.vercel.app/): 2026
+- [Ctrl+Alt+Elite](https://ctrl-alt-elite-blond.vercel.app/): IT Club
+
+## Research
+- A Hybrid Policy-Calibrated Framework for Adaptive Carbon Estimation and ESG Benchmarking — ICIEM 2026 · Conference paper, 4th International Conference on Innovation in Engineering & Management (ICIEM 2026). Best Paper Prize (₹5,000); Paper Presentation Award. R² · hybrid estimator 0.9757; MAPE 5.51%; ESG classifier accuracy 90.25%; Industry categories 8. Live: https://carbon-esg-e9lg.onrender.com/
+
+## Credentials & education
+- Salesforce Certified Agentforce Specialist (Salesforce, December 2025, ID 7203889)
+- Trailhead Expeditioner Rank · Agentblazer Innovator 2025: 81 Badges, 40,725 Points, 13 Trails, 3 Superbadges
+- Master of Computer Applications (MCA), Birla Institute of Technology, Mesra (Noida Campus) (2024 – 2026) — CGPA 8.13 · Final-semester SGPA 9.0
+- Bachelor of Computer Applications (BCA), Birla Institute of Technology, Mesra (Noida Campus) (2021 – 2024) — CGPA 7.76
+
+## Optional
+- [Full profile for language models](https://shashwatkashyap.com/llms-full.txt)
