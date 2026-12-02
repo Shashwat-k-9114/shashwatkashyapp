@@ -1,22 +1,22 @@
 /**
  * SEO · GEO · AI-search layer, generated from js/data/profile.js (one source of truth).
- *   node tools/build_seo.mjs [https://your-domain]
+ *   node tools/build_seo.mjs [https://your-domain]   (default: the www host, which serves 200)
  * Writes: <head> meta + JSON-LD into index.html and profile.html, a crawlable text guide of the hall
  * (the 3D content as real HTML), robots.txt, sitemap.xml, llms.txt, llms-full.txt, humans.txt, site.webmanifest.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const D = await import(join(ROOT, 'js/data/profile.js'));
-const SITE = (process.argv[2] || 'https://shashwatkashyap.com').replace(/\/$/, '');
+const D = await import(pathToFileURL(join(ROOT, 'js/data/profile.js')).href);
+const SITE = (process.argv[2] || 'https://www.shashwatkashyap.com').replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const I = D.identity, [MQ, AA] = D.experience, R = D.research;
 const strip = (s) => String(s ?? '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ');
 const esc = (s) => strip(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const txt = (t) => (Array.isArray(t) ? t.map(strip).join(' ') : strip(t));
 const web = (k) => I.contact.find((c) => c.k === k)?.href;
-const sameAs = [web('LinkedIn'), web('GitHub'), web('Web')].filter(Boolean);
+const sameAs = [web('LinkedIn'), web('GitHub')].filter(Boolean);
 const OG = `${SITE}/assets/og/og-hall.jpg`;
 const roles = I.disciplines.map((d) => d.label);
 const clients = [...D.clients, ...D.institutional.items];
@@ -24,32 +24,36 @@ const skills = [...new Set(Object.values(D.capabilities.groups).flatMap((g) => g
 
 // ── Facts, written once, reused by meta, FAQ, llms.txt ─────────────────────
 const oneLine = `${I.name} is a software engineer in ${I.location} building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — ${roles.join(', ')}.`;
-const desc = `${I.name}: enterprise AI & agentic systems, Salesforce (Certified Agentforce Specialist) and full-stack engineering. AI Engineering Consultant at ${MQ.org}; ${AA.role} at ${AA.org}. 20+ deployments across 8+ sectors. Best Paper, ICIEM 2026. ${I.location}.`;
+const desc = `${I.name}, AI engineer in ${I.location.split(',')[0]}: MCP tools for LLM agents, Salesforce Agentforce Specialist, full-stack. 20+ deployments. Best Paper, ICIEM 2026.`;
+const AAnow = AA.roles[0];
 const faq = [
   [`Who is ${I.name}?`, `${oneLine} ${strip(I.summary)}`],
-  [`What does ${I.first} work on now?`, `${MQ.role} at ${MQ.org} (${MQ.period}, ${MQ.place}): ${strip(MQ.bullets[0])} He is also ${AA.role} at ${AA.org} (${AA.period}).`],
+  [`What does ${I.first} work on now?`, `${MQ.role} at ${MQ.org} (${MQ.period}, ${MQ.place}): ${strip(MQ.bullets[0])} He is also ${AAnow.title} at ${AA.org} (since ${AAnow.period.split(' – ')[0]}).`],
   [`Which Salesforce credentials does ${I.first} hold?`, `${D.certification.title}, issued by ${D.certification.issuer} in ${D.certification.issued} (credential ID ${D.certification.id}); Trailhead ${D.trailhead.rank} with ${D.trailhead.stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join(', ')}.`],
   [`What client work has ${I.first} delivered?`, `Through his independent practice ${D.practice.founder ? `(${strip(D.practice.founder)})` : ''} he has delivered 20+ deployments across 8+ sectors, including ${clients.slice(0, 10).map((c) => c.name).join(', ')} and more.`],
   [`What research has ${I.first} published?`, `"${strip(R.title)}" — ${strip(R.venue)}, ${strip(R.conference)}. Awards: ${R.awards.map(strip).join('; ')}. Results: ${R.metrics.map(([v, l]) => `${v} ${l}`).join('; ')}.`],
+  [`What is ${I.first} ${I.last}'s tech stack?`, Object.values(D.capabilities.groups).map((g) => `${g.title}: ${g.items.map(strip).join(', ')}`).join('. ') + '.'],
+  [`What has ${I.first} ${I.last} built?`, D.systems.map((x) => `${x.name} (${strip(x.kind)}; ${strip(x.stack)})`).join('; ') + `.`],
+  [`What did ${I.first} study?`, D.education.map((e) => `${e.degree}, ${e.school} (${e.period}), ${e.grade}`).join('; ') + '.'],
   [`Where is ${I.first} based and how can I contact him?`, `${I.location}. Email ${I.contact[0].v}; ${I.contact.slice(1).map((c) => `${c.k}: ${c.v}`).join('; ')}.`],
 ];
 
 // ── JSON-LD ────────────────────────────────────────────────────────────────
 const person = {
-  '@type': 'Person', '@id': `${SITE}/#person`, name: I.name, givenName: I.first, familyName: I.last, url: `${SITE}/`, image: OG,
+  '@type': 'Person', '@id': `${SITE}/#person`, name: I.name, givenName: I.first, familyName: I.last, url: `${SITE}/`, image: OG, mainEntityOfPage: { '@id': `${SITE}/#page` },
   email: `mailto:${I.contact[0].v}`, telephone: I.contact.find((c) => c.k === 'Phone')?.v, description: strip(I.summary),
   jobTitle: MQ.role, hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: roles.join(', ') },
   worksFor: [{ '@type': 'Organization', name: MQ.org }, { '@type': 'Organization', name: AA.org }],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Birla Institute of Technology, Mesra' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Delhi NCR', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressRegion: 'Delhi NCR', addressCountry: 'IN' },
   knowsLanguage: ['en', 'hi'], knowsAbout: skills.slice(0, 60), sameAs,
-  award: [...D.awards.map((a) => strip(a.title)), 'Best Paper — ICIEM 2026'],
-  hasCredential: { '@type': 'EducationalOccupationalCredential', name: D.certification.title, credentialCategory: 'certification', identifier: String(D.certification.id), recognizedBy: { '@type': 'Organization', name: D.certification.issuer }, dateCreated: D.certification.issued },
+  award: ['Best Paper Prize, ICIEM 2026', 'Paper Presentation Award, ICIEM 2026', 'Best Student Volunteer Award, ICIEM 2026'],
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: D.certification.title, credentialCategory: 'certification', identifier: String(D.certification.id), recognizedBy: { '@type': 'Organization', name: D.certification.issuer }, dateCreated: new Date(`1 ${D.certification.issued} UTC`).toISOString().slice(0, 7) },
 };
-const article = { '@type': 'ScholarlyArticle', '@id': `${SITE}/#paper`, headline: strip(R.title), author: { '@id': `${SITE}/#person` }, about: ['Carbon estimation', 'ESG benchmarking', 'Machine learning'], award: R.awards.map(strip), isPartOf: { '@type': 'Event', name: strip(R.conference) }, description: `${strip(R.venue)}. ${R.metrics.map(([v, l]) => `${l}: ${v}`).join('; ')}.`, url: R.app?.href };
+const article = { '@type': 'ScholarlyArticle', '@id': `${SITE}/#paper`, name: strip(R.title), headline: strip(R.title).slice(0, 110), author: { '@id': `${SITE}/#person` }, about: ['Carbon estimation', 'ESG benchmarking', 'Machine learning'], award: R.awards.map(strip), description: `${strip(R.venue)}, ${strip(R.conference)}. ${R.metrics.map(([v, l]) => `${l}: ${v}`).join('; ')}.` };
 const work = { '@type': 'ItemList', '@id': `${SITE}/#work`, name: `Selected work of ${I.name}`, itemListElement: [
-  ...D.systems.map((s) => ({ '@type': 'SoftwareApplication', name: s.name, applicationCategory: strip(s.kind), description: strip(s.bullets?.[0]), ...(s.link?.href ? { url: s.link.href } : {}) })),
-  ...clients.map((c) => ({ '@type': 'WebSite', name: c.name, description: `${strip(c.sector)}. ${txt(c.text)}`.slice(0, 300), ...(c.link?.href ? { url: c.link.href } : {}) })),
+  ...D.systems.map((s) => ({ '@type': 'CreativeWork', name: s.name, genre: strip(s.kind), description: strip(s.bullets?.[0]), ...(s.link?.href ? { url: s.link.href } : {}) })),
+  ...clients.map((c) => ({ '@type': 'WebSite', name: c.name, description: `${strip(c.sector)}. ${txt(c.text)}`, ...(c.link?.href ? { url: c.link.href } : {}) })),
 ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, item: { ...item, creator: { '@id': `${SITE}/#person` } } })) };
 const faqLd = { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const page = (path, name) => ({ '@type': 'ProfilePage', '@id': `${SITE}${path}#page`, url: `${SITE}${path}`, name, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${SITE}/#person` }, about: { '@id': `${SITE}/#person` }, dateModified: TODAY, primaryImageOfPage: OG, inLanguage: 'en-IN' });
@@ -82,6 +86,7 @@ function head({ path, title, description, ogTitle }) {
 ${sameAs.map((u) => `  <link rel="me" href="${u}">`).join('\n')}
   <link rel="alternate" type="text/markdown" title="LLM-readable profile" href="${SITE}/llms.txt">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/og/icon-180.png">
   <script type="application/ld+json">${ld(path, title)}</script>
   <!-- /SEO:HEAD -->`;
@@ -89,7 +94,7 @@ ${sameAs.map((u) => `  <link rel="me" href="${u}">`).join('\n')}
 
 // ── The hall as text (for crawlers, AI engines and screen readers) ─────────
 const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
-const a = (l) => (l?.href ? ` <a href="${l.href}" rel="noopener">${esc(l.label)}</a>` : '');
+const a = (l) => (l?.href ? ` <a href="${l.href}" rel="noopener" tabindex="-1">${esc(l.label)}</a>` : '');
 function guide() {
   return `<!-- SEO:TEXT -->
   <article class="sr-only" id="hall-guide" aria-label="The Hall of Fame, as text">
@@ -116,7 +121,7 @@ function guide() {
     <ul>${D.writing.map((w) => `<li>${esc(w.when)} — ${esc(w.kind)}: ${esc(w.text)}</li>`).join('')}</ul>
     <h3>Questions</h3>
     <dl>${faq.map(([q, an]) => `<dt>${esc(q)}</dt><dd>${esc(an)}</dd>`).join('')}</dl>
-    <p>Contact: <a href="mailto:${I.contact[0].v}">${esc(I.contact[0].v)}</a> · ${I.contact.slice(1).map((c) => `<a href="${c.href}">${esc(c.k)}</a>`).join(' · ')} · <a href="${I.pdf}">Master Profile (PDF)</a></p>
+    <p>Contact: <a href="mailto:${I.contact[0].v}" tabindex="-1">${esc(I.contact[0].v)}</a> · ${I.contact.slice(1).map((c) => `<a href="${c.href}" tabindex="-1">${esc(c.k)}</a>`).join(' · ')} · <a href="${I.pdf}" tabindex="-1">Master Profile (PDF)</a></p>
   </article>
   <!-- /SEO:TEXT -->`;
 }
@@ -127,16 +132,17 @@ function inject(file, h, { body }) {
   s = s.replace(/\n\s*<title>[\s\S]*?<\/title>/, '').replace(/\n\s*<meta (name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, '');
   s = s.replace(/(<meta name="viewport"[^>]*>)/, `$1\n  ${h}`);
   s = s.replace(/(<noscript>)?\s*<!-- SEO:TEXT -->[\s\S]*?<!-- \/SEO:TEXT -->\s*(<\/noscript>\n?)?/, '');
+  if (!s.includes(body.at)) throw new Error(`${file}: no ${body.at} to anchor the text guide`);
   s = s.replace(body.at, (m) => body.wrap(guide()) + '\n' + m);
   writeFileSync(join(ROOT, file), s);
 }
-inject('index.html', head({ path: '/', title: `${I.name} — Hall of Fame · AI Engineer, Salesforce Agentforce Specialist & Full-Stack Developer (Delhi NCR)`, description: desc, ogTitle: `${I.name} — The Hall of Fame: a cathedral of systems` }), { body: { at: '  </main>', wrap: (g) => '  ' + g } });
-inject('profile.html', head({ path: '/profile.html', title: `${I.name} — Profile · Enterprise AI & Agentic Systems, Salesforce, Full-Stack (Delhi NCR)`, description: desc, ogTitle: `${I.name} — Systems, in light` }), { body: { at: '</body>', wrap: (g) => `<noscript>\n  ${g}\n</noscript>` } });
+inject('index.html', head({ path: '/', title: `${I.name} — AI Engineer & Salesforce Developer, Delhi NCR`, description: desc, ogTitle: `${I.name} — The Hall of Fame: a cathedral of systems` }), { body: { at: '</main>', wrap: (g) => '\n  ' + g } });
+inject('profile.html', head({ path: '/profile.html', title: `${I.name} — Profile: Agentic AI, Salesforce, Full-Stack`, description: desc, ogTitle: `${I.name} — Systems, in light` }), { body: { at: '</body>', wrap: (g) => `<noscript>\n  ${g}\n</noscript>` } });
 
 // ── Crawler & AI files ─────────────────────────────────────────────────────
-const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Meta-ExternalAgent'];
+const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Meta-ExternalAgent', 'Applebot', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'cohere-ai'];
 writeFileSync(join(ROOT, 'robots.txt'), `# ${I.name} — Hall of Fame. Everyone, people and AI, is welcome.\nUser-agent: *\nAllow: /\nDisallow: /tools/\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /`).join('\n\n')}\n\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[['/', '1.0'], ['/profile.html', '0.9'], ['/llms.txt', '0.5'], ['/' + I.pdf, '0.6']].map(([p, pr]) => `  <url><loc>${SITE}${p.replace('//', '/')}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority>${p === '/' ? `<image:image><image:loc>${OG}</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[['/', '1.0'], ['/profile.html', '0.9'], ['/' + I.pdf, '0.6']].map(([p, pr]) => `  <url><loc>${SITE}${p.replace('//', '/')}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority>${p === '/' ? `<image:image><image:loc>${OG}</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const md = (full) => `# ${I.name}
 
 > ${oneLine} Salesforce Certified Agentforce Specialist; Best Paper, ICIEM 2026; 20+ deployments across 8+ sectors.
@@ -184,7 +190,7 @@ ${D.writing.map((w) => `- ${strip(w.when)} — ${strip(w.kind)}: ${strip(w.text)
 
 ## FAQ
 ${faq.map(([q, an]) => `### ${q}\n${an}`).join('\n\n')}
-` : `\n## Optional\n- [Full profile for language models](${SITE}/llms-full.txt)\n`}`;
+` : `\n## FAQ\n${faq.filter(([q]) => !q.includes('tech stack')).map(([q, an]) => `### ${q}\n${an}`).join('\n\n')}\n\n## Optional\n- [Full profile for language models](${SITE}/llms-full.txt)\n`}`;
 writeFileSync(join(ROOT, 'llms.txt'), md(false));
 writeFileSync(join(ROOT, 'llms-full.txt'), md(true));
 writeFileSync(join(ROOT, 'humans.txt'), `/* TEAM */\nEngineer & author: ${I.name}\nContact: ${I.contact[0].v}\nFrom: ${I.location}\n\n/* SITE */\nLast update: ${TODAY}\nStandards: HTML5, CSS3, ES modules, WebGL2\nComponents: three.js r170\nFonts: Cinzel, Manrope\n`);

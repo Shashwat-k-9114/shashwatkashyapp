@@ -20,7 +20,7 @@ export const identity = {
   contact: [
     { k: 'Mail', v: 'kashyapshashwat77@gmail.com', href: 'mailto:kashyapshashwat77@gmail.com' },
     { k: 'Phone', v: '+91 98183 83499', href: 'tel:+919818383499' },
-    { k: 'Web', v: 'shashwatkashyap.com', href: 'https://shashwatkashyap.com/' },
+    { k: 'Web', v: 'shashwatkashyap.com', href: 'https://www.shashwatkashyap.com/' },
     { k: 'LinkedIn', v: 'in/shashwat-kashyap-b417aa155', href: 'https://www.linkedin.com/in/shashwat-kashyap-b417aa155/' },
     { k: 'GitHub', v: 'Shashwat-k-9114', href: 'https://github.com/Shashwat-k-9114' },
   ],

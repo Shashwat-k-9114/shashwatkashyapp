@@ -87,13 +87,13 @@ The level is remembered for the browser session. Add `?q=0` … `?q=4` to the UR
 ## SEO · GEO · AI search
 The 3D hall is invisible to crawlers, so `tools/build_seo.mjs` writes the same content as real text, generated from `js/data/profile.js`:
 - **`<head>` on both pages:** a keyword-rich title, description, canonical, Open Graph and Twitter cards (`assets/og/og-hall.jpg`, 1200 × 630), `rel="me"` identity links, geo tags and the web manifest.
-- **JSON-LD graph:** WebSite, ProfilePage, **Person** (job, employers, alumni, skills, credential with ID, awards, sameAs), **ScholarlyArticle** (the paper), an **ItemList** of 24 works (systems + live client sites) and a **FAQPage**.
+- **JSON-LD graph:** WebSite, ProfilePage, **Person** (job, employers, alumni, skills, credential with ID, awards, sameAs), **ScholarlyArticle** (the paper), an **ItemList** of works (systems + client sites) and a **FAQPage**.
 - **A text guide of the hall:** in `index.html`, a screen-reader section (`#hall-guide`) that walks all eight spaces in words; in `profile.html`, the same guide in `<noscript>`.
 - **For AI engines:** `llms.txt` (summary + links) and `llms-full.txt` (everything, with an FAQ); `robots.txt` explicitly welcomes GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others.
 - **`sitemap.xml`**, `humans.txt`, and app icons for "Add to Home Screen".
 - **Small touches:** each space sets its own tab title (`02 · The Amphitheatre — …`) and deep link; "Share this hall" sits on the contact card; a signed note for developers in the browser console.
 
-**Domain:** the canonical URL defaults to `https://shashwatkashyap.com`. If the hall lives elsewhere, run `node tools/build_seo.mjs https://your-domain` once, before deploying. Rerun it after editing `profile.js`.
+**Domain:** the canonical URL defaults to `https://www.shashwatkashyap.com` (the bare domain redirects there). After a production deploy, `node tools/indexnow.mjs` notifies Bing and other IndexNow engines. If the hall lives elsewhere, run `node tools/build_seo.mjs https://your-domain` once, before deploying. Rerun it after editing `profile.js`.
 
 ## Updating the screenshots
 The client frames are real captures of the live sites (1440 × 900). To refresh them after a site changes:

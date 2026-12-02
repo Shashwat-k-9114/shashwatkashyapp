@@ -4,7 +4,7 @@ Contact: kashyapshashwat77@gmail.com
 From: Delhi NCR, India
 
 /* SITE */
-Last update: 2026-11-23
+Last update: 2026-12-02
 Standards: HTML5, CSS3, ES modules, WebGL2
 Components: three.js r170
 Fonts: Cinzel, Manrope

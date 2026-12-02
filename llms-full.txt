@@ -6,14 +6,14 @@ Software engineer building enterprise AI integrations, Salesforce implementation
 
 - Email: kashyapshashwat77@gmail.com
 - Phone: tel:+919818383499
-- Web: https://shashwatkashyap.com/
+- Web: https://www.shashwatkashyap.com/
 - LinkedIn: https://www.linkedin.com/in/shashwat-kashyap-b417aa155/
 - GitHub: https://github.com/Shashwat-k-9114
 
 ## Pages
-- [The Hall of Fame](https://shashwatkashyap.com/): an explorable 3D hall of the work in eight spaces
-- [Profile](https://shashwatkashyap.com/profile.html): the complete profile on one page
-- [Master Profile PDF](https://shashwatkashyap.com/assets/docs/Shashwat_Kashyap_Master_Profile_2026.pdf): the full résumé
+- [The Hall of Fame](https://www.shashwatkashyap.com/): an explorable 3D hall of the work in eight spaces
+- [Profile](https://www.shashwatkashyap.com/profile.html): the complete profile on one page
+- [Master Profile PDF](https://www.shashwatkashyap.com/assets/docs/Shashwat_Kashyap_Master_Profile_2026.pdf): the full résumé
 
 ## Now
 - MinQro Technologies — AI Engineering Consultant (Aug 2026 – Present, Gurugram)
@@ -115,7 +115,7 @@ Software engineer building enterprise AI integrations, Salesforce implementation
 Shashwat Kashyap is a software engineer in Delhi NCR, India building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — Enterprise Software Engineer, AI & Agentic Systems, Salesforce, Full-Stack Engineering. Software engineer building enterprise AI integrations, Salesforce implementations and full-stack products. At MinQro Technologies I build MCP-based tool interfaces and document-processing pipelines that give LLM agents controlled access to enterprise data; at AA2IT I owned the Maxio integration design for a Revenue Cloud Advanced implementation and built an FMCG distribution and field-sales platform. Independently, I have delivered 20+ client, institutional and event deployments across 8+ sectors, and my hybrid ML carbon-estimation paper won the Best Paper Prize at ICIEM 2026.
 
 ### What does Shashwat work on now?
-AI Engineering Consultant at MinQro Technologies (Aug 2026 – Present, Gurugram): Build MCP-based tool interfaces with structured query contracts that give LLM agents authenticated, scoped access to an enterprise fund-operations platform, so the model works through validated tools rather than unrestricted API or database access. He is also Intern → Full-Time (PPO) → Consultant at AA2IT India Pvt. Ltd. (Dec 2025 – Present).
+AI Engineering Consultant at MinQro Technologies (Aug 2026 – Present, Gurugram): Build MCP-based tool interfaces with structured query contracts that give LLM agents authenticated, scoped access to an enterprise fund-operations platform, so the model works through validated tools rather than unrestricted API or database access. He is also Salesforce Consultant (Part-Time) at AA2IT India Pvt. Ltd. (since Aug 2026).
 
 ### Which Salesforce credentials does Shashwat hold?
 Salesforce Certified Agentforce Specialist, issued by Salesforce in December 2025 (credential ID 7203889); Trailhead Expeditioner Rank · Agentblazer Innovator 2025 with 81 badges, 40,725 points, 13 trails, 3 superbadges.
@@ -125,6 +125,15 @@ Through his independent practice (Convo & Connect) he has delivered 20+ deployme
 
 ### What research has Shashwat published?
 "A Hybrid Policy-Calibrated Framework for Adaptive Carbon Estimation and ESG Benchmarking" — ICIEM 2026 · Conference paper, 4th International Conference on Innovation in Engineering & Management (ICIEM 2026). Awards: Best Paper Prize (₹5,000); Paper Presentation Award. Results: 0.9757 R² · hybrid estimator; 5.51% MAPE; 90.25% ESG classifier accuracy; 8 Industry categories.
+
+### What is Shashwat Kashyap's tech stack?
+Languages: Python, TypeScript, JavaScript, SQL, Java, HTML/CSS. AI & Agentic Systems: LLM application design, AI agents, MCP tool interfaces, Tool calling with structured contracts, Document ingestion & retrieval pipelines, OpenAI API, Llama 3, Prompt design. Backend & Full Stack: FastAPI, Flask, Node.js, Express, Next.js, React, Vite, REST APIs, WebSockets, SQLAlchemy, Alembic, Prisma, Drizzle ORM. Enterprise Platforms: Salesforce — custom objects & data modelling, Flow, Lightning Apps, Reports & dashboards, Roles, permission sets, FLS, Consumer Goods Cloud, Revenue Cloud Advanced, Agentforce, Apex (working knowledge), Frappe Framework, ERPNext. Data & Storage: PostgreSQL (incl. SKIP LOCKED job queues), PostGIS, MongoDB, MariaDB, MySQL, SQLite, MinIO / S3-compatible object storage, Google Sheets + Apps Script. Machine Learning: scikit-learn, Gradient Boosting, Random Forest, Classification, NLP, Computer vision, Anomaly detection, Time-series forecasting, Model evaluation (R², MAPE, accuracy). Systems & Security: Authentication, Authorisation, RBAC, Multi-tenancy, API security, CORS allowlisting, Rate limiting, Async workers (leases, heartbeats), Provenance tracking, Automated & E2E testing. Infrastructure: Docker, Docker Compose, Vercel, Render, Cloudflare Pages, Streamlit Community Cloud, Git, GitHub.
+
+### What has Shashwat Kashyap built?
+SkyVault (File sharing platform; React / Node.js / Express / MongoDB); AI Interviewer (Real-time AI interview platform; Next.js / FastAPI / MongoDB / Llama 3 / WebSockets / Browser STT/TTS); File Vault (Multi-tenant storage platform; FastAPI / PostgreSQL 16 / MinIO / SQLAlchemy / Alembic / Docker / Jinja2); CapitalFlow (Private equity deal & portfolio management; Frappe Framework / Python / MariaDB); Nagrik NCR (Civic issue routing; Next.js / PostgreSQL / PostGIS / Drizzle ORM).
+
+### What did Shashwat study?
+Master of Computer Applications (MCA), Birla Institute of Technology, Mesra (Noida Campus) (2024 – 2026), CGPA 8.13 · Final-semester SGPA 9.0; Bachelor of Computer Applications (BCA), Birla Institute of Technology, Mesra (Noida Campus) (2021 – 2024), CGPA 7.76.
 
 ### Where is Shashwat based and how can I contact him?
 Delhi NCR, India. Email kashyapshashwat77@gmail.com; Phone: +91 98183 83499; Web: shashwatkashyap.com; LinkedIn: in/shashwat-kashyap-b417aa155; GitHub: Shashwat-k-9114.
