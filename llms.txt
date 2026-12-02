@@ -15,6 +15,12 @@ Software engineer building enterprise AI integrations, Salesforce implementation
 - [Profile](https://www.shashwatkashyap.com/profile.html): the complete profile on one page
 - [Master Profile PDF](https://www.shashwatkashyap.com/assets/docs/Shashwat_Kashyap_Master_Profile_2026.pdf): the full résumé
 
+## Services (open to freelance and consulting engagements)
+- AI agent and LLM integration: MCP tool interfaces, tool calling with structured contracts, document ingestion and retrieval pipelines
+- Salesforce implementation: custom objects and data modelling, Flow, Lightning Apps, reports, role-based security, Revenue Cloud Advanced
+- Full-stack web application development: Next.js, React, Node.js, FastAPI, Flask, PostgreSQL, MongoDB
+- Business website design and development: client, institutional and event sites, CMS, enquiry and booking flows, 3D web experiences
+
 ## Now
 - MinQro Technologies — AI Engineering Consultant (Aug 2026 – Present, Gurugram)
 - AA2IT India Pvt. Ltd. — Intern → Full-Time (PPO) → Consultant (Dec 2025 – Present)
@@ -62,6 +68,12 @@ Software engineer building enterprise AI integrations, Salesforce implementation
 - Bachelor of Computer Applications (BCA), Birla Institute of Technology, Mesra (Noida Campus) (2021 – 2024) — CGPA 7.76
 
 ## FAQ
+### Can I hire Shashwat Kashyap as a freelancer or consultant?
+Yes. Shashwat works as an independent software consultant and is open to engagements: AI agent and LLM integration, Salesforce implementation, full-stack web application development, business website design and development. Contact kashyapshashwat77@gmail.com.
+
+### Is Shashwat Kashyap also a writer?
+Yes, of poetry, essays and research. Anthologies · 3 volumes: Be Limitless (World Book Fair 2025, New Delhi); Chromatic Currents V3; Golden Realms V4. Poetry & essays · 4 venues: WhyNot (Australia); Bits & Bytes Magazine and BIT Newsletter (BIT Noida), including an essay on quantum computing, AI and the understanding of time; Pratigyan Magazine (Hindi poem, accepted for the March 2026 issue). Research paper: "A Hybrid Policy-Calibrated Framework for Adaptive Carbon Estimation and ESG Benchmarking" (ICIEM 2026).
+
 ### Who is Shashwat Kashyap?
 Shashwat Kashyap is a software engineer in Delhi NCR, India building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — Enterprise Software Engineer, AI & Agentic Systems, Salesforce, Full-Stack Engineering. Software engineer building enterprise AI integrations, Salesforce implementations and full-stack products. At MinQro Technologies I build MCP-based tool interfaces and document-processing pipelines that give LLM agents controlled access to enterprise data; at AA2IT I owned the Maxio integration design for a Revenue Cloud Advanced implementation and built an FMCG distribution and field-sales platform. Independently, I have delivered 20+ client, institutional and event deployments across 8+ sectors, and my hybrid ML carbon-estimation paper won the Best Paper Prize at ICIEM 2026.
 

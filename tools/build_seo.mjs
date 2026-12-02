@@ -24,9 +24,19 @@ const skills = [...new Set(Object.values(D.capabilities.groups).flatMap((g) => g
 
 // ── Facts, written once, reused by meta, FAQ, llms.txt ─────────────────────
 const oneLine = `${I.name} is a software engineer in ${I.location} building enterprise AI integrations (MCP tool interfaces for LLM agents), Salesforce implementations and full-stack products — ${roles.join(', ')}.`;
-const desc = `${I.name}, AI engineer in ${I.location.split(',')[0]}: MCP tools for LLM agents, Salesforce Agentforce Specialist, full-stack. 20+ deployments. Best Paper, ICIEM 2026.`;
+const desc = `${I.name}, AI engineer in ${I.location.split(',')[0]}: MCP tools for LLM agents, Salesforce Agentforce Specialist, full-stack. Open to freelance and consulting work.`;
 const AAnow = AA.roles[0];
+// Services: each one is backed by work shown in the hall.
+const services = [
+  ['AI agent and LLM integration', 'MCP tool interfaces, tool calling with structured contracts, document ingestion and retrieval pipelines'],
+  ['Salesforce implementation', 'custom objects and data modelling, Flow, Lightning Apps, reports, role-based security, Revenue Cloud Advanced'],
+  ['Full-stack web application development', 'Next.js, React, Node.js, FastAPI, Flask, PostgreSQL, MongoDB'],
+  ['Business website design and development', 'client, institutional and event sites, CMS, enquiry and booking flows, 3D web experiences'],
+];
+const pubs = D.writing.slice(1).map((w) => `${strip(w.kind)}: ${strip(w.text)}`).join(' ');
 const faq = [
+  [`Can I hire ${I.name} as a freelancer or consultant?`, `Yes. ${I.first} works as an independent software consultant and is open to engagements: ${services.map(([n]) => n.toLowerCase().replace('ai agent and llm', 'AI agent and LLM').replace('salesforce', 'Salesforce')).join(', ')}. Contact ${I.contact[0].v}.`],
+  [`Is ${I.name} also a writer?`, `Yes, of poetry, essays and research. ${pubs} Research paper: "${strip(R.title)}" (ICIEM 2026).`],
   [`Who is ${I.name}?`, `${oneLine} ${strip(I.summary)}`],
   [`What does ${I.first} work on now?`, `${MQ.role} at ${MQ.org} (${MQ.period}, ${MQ.place}): ${strip(MQ.bullets[0])} He is also ${AAnow.title} at ${AA.org} (since ${AAnow.period.split(' – ')[0]}).`],
   [`Which Salesforce credentials does ${I.first} hold?`, `${D.certification.title}, issued by ${D.certification.issuer} in ${D.certification.issued} (credential ID ${D.certification.id}); Trailhead ${D.trailhead.rank} with ${D.trailhead.stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join(', ')}.`],
@@ -42,7 +52,8 @@ const faq = [
 const person = {
   '@type': 'Person', '@id': `${SITE}/#person`, name: I.name, givenName: I.first, familyName: I.last, url: `${SITE}/`, image: OG, mainEntityOfPage: { '@id': `${SITE}/#page` },
   email: `mailto:${I.contact[0].v}`, telephone: I.contact.find((c) => c.k === 'Phone')?.v, description: strip(I.summary),
-  jobTitle: MQ.role, hasOccupation: { '@type': 'Occupation', name: 'Software Engineer', skills: roles.join(', ') },
+  jobTitle: MQ.role, hasOccupation: [{ '@type': 'Occupation', name: 'Software Engineer', skills: roles.join(', ') }, { '@type': 'Occupation', name: 'Writer', skills: 'Poetry, essays, research writing' }],
+  makesOffer: services.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, areaServed: 'IN' } })),
   worksFor: [{ '@type': 'Organization', name: MQ.org }, { '@type': 'Organization', name: AA.org }],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Birla Institute of Technology, Mesra' },
   address: { '@type': 'PostalAddress', addressRegion: 'Delhi NCR', addressCountry: 'IN' },
@@ -119,6 +130,8 @@ function guide() {
     <ul>${D.awards.map((x) => `<li><strong>${esc(x.title)}</strong> — ${esc(x.text)}</li>`).join('')}${D.education.map((e) => `<li>${esc(e.degree)}, ${esc(e.school)} (${esc(e.period)}) — ${esc(e.grade)}</li>`).join('')}<li>${esc(D.certification.title)} — ${esc(D.certification.issuer)}, ${esc(D.certification.issued)}, credential ${esc(D.certification.id)}</li><li>Trailhead ${esc(D.trailhead.rank)}: ${esc(D.trailhead.stats.map(([n, l]) => `${n} ${l}`).join(', '))}</li>${D.leadership.rows.map((r) => `<li>${esc(r.role)} — ${esc(r.text)}</li>`).join('')}<li>Sports: gold in ${esc(D.leadership.sports.gold.join(', '))}; silver in ${esc(D.leadership.sports.silver.join(', '))} (${esc(D.leadership.sports.note)})</li></ul>
     <h3>07 · The Scriptorium — writing</h3>
     <ul>${D.writing.map((w) => `<li>${esc(w.when)} — ${esc(w.kind)}: ${esc(w.text)}</li>`).join('')}</ul>
+    <h3>Work with ${esc(I.first)}</h3>
+    <ul>${services.map(([n, d]) => `<li><strong>${esc(n)}:</strong> ${esc(d)}</li>`).join('')}</ul>
     <h3>Questions</h3>
     <dl>${faq.map(([q, an]) => `<dt>${esc(q)}</dt><dd>${esc(an)}</dd>`).join('')}</dl>
     <p>Contact: <a href="mailto:${I.contact[0].v}" tabindex="-1">${esc(I.contact[0].v)}</a> · ${I.contact.slice(1).map((c) => `<a href="${c.href}" tabindex="-1">${esc(c.k)}</a>`).join(' · ')} · <a href="${I.pdf}" tabindex="-1">Master Profile (PDF)</a></p>
@@ -156,6 +169,9 @@ ${I.contact.slice(1).map((c) => `- ${c.k}: ${c.href}`).join('\n')}
 - [The Hall of Fame](${SITE}/): an explorable 3D hall of the work in eight spaces
 - [Profile](${SITE}/profile.html): the complete profile on one page
 - [Master Profile PDF](${SITE}/${I.pdf}): the full résumé
+
+## Services (open to freelance and consulting engagements)
+${services.map(([n, d]) => `- ${n}: ${d}`).join('\n')}
 
 ## Now
 - ${MQ.org} — ${MQ.role} (${MQ.period}, ${MQ.place})${full ? '\n' + MQ.bullets.map((b) => `  - ${strip(b)}`).join('\n') : ''}
